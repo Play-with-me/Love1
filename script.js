@@ -30,11 +30,17 @@ bgMusic.volume = 0.45;
 let isMusicOn = false;
 
 function startMusic() {
-    bgMusic.play().catch(() => {});
-    isMusicOn = true;
-    iconOn.style.display  = '';
-    iconOff.style.display = 'none';
-    musicToggle.classList.add('playing');
+    const playPromise = bgMusic.play();
+    if (playPromise !== undefined) {
+        playPromise.then(() => {
+            isMusicOn = true;
+            iconOn.style.display  = '';
+            iconOff.style.display = 'none';
+            musicToggle.classList.add('playing');
+        }).catch((error) => {
+            console.log("Audio playback failed to start:", error);
+        });
+    }
 }
 
 function stopMusic() {
@@ -90,14 +96,11 @@ function openEnvelope() {
     }, 800);
 }
 
-function onEnvelopeTap(e) {
-    e.preventDefault();
-    envWrap.removeEventListener('click',      onEnvelopeTap);
-    envWrap.removeEventListener('touchstart', onEnvelopeTap);
+function onEnvelopeClick() {
+    envWrap.removeEventListener('click', onEnvelopeClick);
     openEnvelope();
 }
-envWrap.addEventListener('click',      onEnvelopeTap);
-envWrap.addEventListener('touchstart', onEnvelopeTap, { passive: false });
+envWrap.addEventListener('click', onEnvelopeClick);
 
 // ── No Button: detach to body on first tap ─────────────────
 let noBtnDetached = false;
