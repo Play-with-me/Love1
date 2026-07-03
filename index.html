@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ffcbd9">
+    <title>For My Love ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ─── BACKGROUND (always visible) ─── -->
+    <div class="bg-layer">
+        <!-- Clouds -->
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+
+        <!-- Decoration stickers scattered around -->
+        <span class="deco-sticker s1">🌸</span>
+        <span class="deco-sticker s2">✨</span>
+        <span class="deco-sticker s3">🌸</span>
+        <span class="deco-sticker s4">💫</span>
+        <span class="deco-sticker s5">🌷</span>
+        <span class="deco-sticker s6">✨</span>
+        <span class="deco-sticker s7">🌸</span>
+        <span class="deco-sticker s8">💕</span>
+
+        <!-- Cute bear / animal stickers in corners -->
+        <span class="corner-sticker cs-tl">🐻</span>
+        <span class="corner-sticker cs-tr">🐰</span>
+        <span class="corner-sticker cs-bl">🐱</span>
+        <span class="corner-sticker cs-br">🐻</span>
+    </div>
+
+    <!-- Floating hearts (JS-generated) -->
+    <div class="heart-bg" id="heartBg"></div>
+
+    <!-- ─── AUDIO ─── -->
+    <audio id="bgMusic" src="song.mp3" loop preload="none"></audio>
+
+    <!-- ─── INTRO OVERLAY ─── -->
+    <div id="introOverlay" class="intro-overlay">
+        <!-- Top sparkle strip -->
+        <div class="intro-sparkles">
+            <span>🌸</span><span>💕</span><span>✨</span><span>💌</span><span>✨</span><span>💕</span><span>🌸</span>
+        </div>
+
+        <p class="intro-title">You have a letter! 💌</p>
+
+        <!-- Single envelope image — click to open -->
+        <div class="env-wrap" id="envWrap" role="button" aria-label="Mở phong bì">
+            <img src="envelope.jpg"
+                 alt="Cute envelope"
+                 class="env-img">
+
+            <!-- Glow ring behind envelope -->
+            <div class="env-glow"></div>
+        </div>
+
+        <p class="intro-hint">Tap to open 💕</p>
+        
+        <!-- Bottom sparkle strip -->
+        <div class="intro-sparkles">
+            <span>💗</span><span>🌸</span><span>✨</span><span>❤️</span><span>✨</span><span>🌸</span><span>💗</span>
+        </div>
+    </div>
+
+    <!-- ─── MUSIC TOGGLE ─── -->
+    <button class="music-toggle hide-until-open" id="musicToggle" aria-label="Toggle Music">
+        <svg id="iconOn" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+             width="22" height="22">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <svg id="iconOff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+             width="22" height="22" style="display:none">
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+    </button>
+
+    <!-- ─── MAIN CARD ─── -->
+    <main class="card-container hide-until-open" id="mainContainer">
+        <div class="card" id="mainCard">
+            <div class="card-deco top-left">❤️</div>
+            <div class="card-deco top-right">❤️</div>
+
+            <div class="card-content" id="cardContent">
+                <div class="illustration-box">
+                    <img id="cuteGif" src="cute.gif" alt="Cute Cat" class="cute-img" loading="eager">
+                </div>
+                <h1 id="mainTitle" class="title">Do you love me?</h1>
+                <p id="subText" class="subtext">Answer honestly, I promise I won't get mad... 🥺</p>
+                <div class="btn-group" id="btnGroup">
+                    <button id="yesBtn" class="btn btn-yes">
+                        <span>Yes, I do! ❤️</span>
+                    </button>
+                    <!-- No button starts inline, detached to body on first tap -->
+                    <button id="noBtn" class="btn btn-no">
+                        <span>No 💔</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-deco bottom-left">❤️</div>
+            <div class="card-deco bottom-right">❤️</div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
